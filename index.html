@@ -71,6 +71,51 @@
       animation: lineGlow 2.4s ease-in-out infinite;
     }
 
+    .timer-wrap {
+      margin-top: 34px;
+    }
+
+    .timer-label {
+      margin-bottom: 14px;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7d7d7d;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .unit {
+      min-width: 78px;
+      padding: 14px 10px 12px;
+      border: 1px solid #222;
+      border-radius: 12px;
+      background: #0a0a0a;
+    }
+
+    .unit strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .unit span {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #777;
+    }
+
     .dots {
       display: inline-flex;
       gap: 4px;
@@ -177,7 +222,79 @@
       Play to earn <span class="highlight">GasRun</span> tokens and withdraw instantly
       <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
     </p>
+
+    <div class="timer-wrap">
+      <div class="timer-label">Live in</div>
+      <div class="timer" aria-live="polite">
+        <div class="unit">
+          <strong id="days">03</strong>
+          <span>Days</span>
+        </div>
+        <div class="unit">
+          <strong id="hours">00</strong>
+          <span>Hours</span>
+        </div>
+        <div class="unit">
+          <strong id="minutes">00</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="unit">
+          <strong id="seconds">00</strong>
+          <span>Seconds</span>
+        </div>
+      </div>
+    </div>
+
     <div class="bar" aria-hidden="true"><span></span></div>
   </main>
+
+  <script>
+    (function () {
+      var KEY = "gasrun_live_target";
+      var THREE_DAYS = 3 * 24 * 60 * 60 * 1000;
+      var target = localStorage.getItem(KEY);
+
+      if (!target) {
+        target = String(Date.now() + THREE_DAYS);
+        localStorage.setItem(KEY, target);
+      }
+
+      target = Number(target);
+
+      var daysEl = document.getElementById("days");
+      var hoursEl = document.getElementById("hours");
+      var minutesEl = document.getElementById("minutes");
+      var secondsEl = document.getElementById("seconds");
+
+      function pad(value) {
+        return String(value).padStart(2, "0");
+      }
+
+      function updateTimer() {
+        var distance = target - Date.now();
+
+        if (distance <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          return;
+        }
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+  </script>
 </body>
 </html>
