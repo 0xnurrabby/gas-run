@@ -1,85 +1,47 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gas Run</title>
-  <meta name="description" content="Gas Run is preparing the biggest update of its life. Play-to-earn with GasRun tokens and instant withdrawals." />
   <style>
-    :root {
-      color-scheme: dark;
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html,
-    body {
-      height: 100%;
+      box-sizing: border-box;
     }
 
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #000000;
-      color: #f5f5f5;
-      font-family: Inter, Segoe UI, system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
       padding: 24px;
     }
 
     main {
-      width: min(720px, 100%);
+      max-width: 640px;
       text-align: center;
     }
 
-    .brand {
-      display: inline-block;
-      margin-bottom: 28px;
-      font-size: 0.85rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #8a8a8a;
-    }
-
-    h1 {
-      font-size: clamp(1.7rem, 4.5vw, 2.6rem);
-      line-height: 1.25;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      text-wrap: balance;
-    }
-
     p {
-      margin-top: 22px;
-      font-size: clamp(1rem, 2.4vw, 1.15rem);
-      line-height: 1.7;
-      color: #bdbdbd;
-      text-wrap: pretty;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #fff;
     }
 
-    .glow {
-      position: fixed;
-      inset: auto 50% 12% auto;
-      width: 280px;
-      height: 280px;
-      transform: translateX(50%);
-      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
-      pointer-events: none;
-      z-index: -1;
+    p + p {
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="glow" aria-hidden="true"></div>
   <main>
-    <div class="brand">Gas Run</div>
-    <h1>Gas Run is preparing the biggest update of its life. The game goes live very soon with beautiful new features.</h1>
-    <p>Players will be able to play and earn through P2E. Play the game, earn GasRun tokens, and withdraw instantly.</p>
+    <p>Gas Run is preparing its biggest update yet. The game launches soon with a stronger feature set.</p>
+    <p>Play to earn GasRun tokens and withdraw instantly.</p>
   </main>
 </body>
 </html>
